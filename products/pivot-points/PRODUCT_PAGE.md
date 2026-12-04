@@ -34,6 +34,14 @@ Switch on "Show a midline between each pair of levels" and a muted dashed line m
 
 Levels are computed from your broker's own previous day, week or month candle, so they match the bars you already see. Because the source candle is closed, the levels are fixed for the whole period. No repaint.
 
+## Works with our trade manager
+
+Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
+chart and its stop snaps to these levels, whichever of them you have switched on here: the pivot, each R and S level,
+and the midlines. Drag the stop near one and let go, and it lands a small ATR buffer beyond the level. There is
+nothing to set up here: it reads the lines this indicator draws. Both panels start in the top left corner, so drag one
+aside or set this one's "Panel corner".
+
 ## What it does not do
 
 It does not place trades, fire signals, or predict direction. It marks the levels, measures distance, and can tell you when price arrives. The call stays yours.

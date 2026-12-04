@@ -29,6 +29,14 @@ Session times are only clock arithmetic, so a naive tool announces London openin
 
 The panel reasons in GMT and the boxes are converted to your server's clock before they are drawn, so on a GMT+3 broker the London box starts at 10:00 on the chart while the panel reads 08:00 GMT. Same moment, two clocks, both correct.
 
+## Works with our trade manager
+
+Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
+chart and its stop snaps to these levels, whichever of them you have switched on here: each session's high and low.
+Drag the stop near one and let go, and it lands a small ATR buffer beyond the level. There is nothing to set up here:
+it reads the lines this indicator draws. Both panels start in the top left corner, so drag one aside or set this one's
+"Panel corner".
+
 ## What it does not do
 
 It does not place trades, fire signals, or predict direction. It tracks sessions and draws their ranges. The decisions stay yours.

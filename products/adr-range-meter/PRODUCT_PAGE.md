@@ -23,6 +23,14 @@ Get a popup, a sound, a push notification to the MetaTrader mobile app, or an em
 
 Zoom in tight and both projections can sit outside the visible price range. Each one pins to the chart edge as a price chip with an arrow showing which way its level lies, and when both are off-screen they stack in a readable column in price order instead of covering each other.
 
+## Works with our trade manager
+
+Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
+chart and its stop snaps to these levels, whichever of them you have switched on here: the day's projected high and
+low. Drag the stop near one and let go, and it lands a small ATR buffer beyond the level. There is nothing to set up
+here: it reads the lines this indicator draws. Both panels start in the top left corner, so drag one aside or set this
+one's "Panel corner".
+
 ## What it does not do
 
 It does not place trades, fire buy or sell signals, or predict direction. It measures the range and shows you the context. The decisions stay yours.

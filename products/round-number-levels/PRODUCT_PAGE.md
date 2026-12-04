@@ -15,6 +15,14 @@ A free round-number indicator for MetaTrader 5. Attach it to any chart and it dr
 
 That tool draws session highs and lows (previous day, week and month). This one draws round-number magnets. They answer different questions and work well side by side.
 
+## Works with our trade manager
+
+Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
+chart and its stop snaps to these levels, whichever of them you have switched on here: the round and half levels. Drag
+the stop near one and let go, and it lands a small ATR buffer beyond the level. There is nothing to set up here: it
+reads the lines this indicator draws. Both panels start in the top left corner, so drag one aside or set this one's
+"Panel corner".
+
 ## What it does not do
 
 It fires no signals, makes no predictions, and never trades. It draws levels, nothing more. No repaint.

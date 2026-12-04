@@ -71,6 +71,16 @@ room hides until there is room. This changes where a label sits, not what it mar
 - Three presets, Minimal, Balanced and Full, are attached in the product's Comments on MQL5.
   Balanced matches the defaults.
 
+## Works with our trade manager
+
+Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
+chart and its stop snaps to these levels, whichever of them you have switched on here: order blocks, fair value gaps,
+buy-side and sell-side liquidity, equal highs and lows, the previous day's high and low, equilibrium, OTE and session
+highs and lows. Drag the stop near one and let go, and it lands a small ATR buffer beyond the level, or beyond the far
+edge of an order block or fair value gap, whose inside stays free unless the zone is very thin on screen. There is
+nothing to set up here: it reads them off the chart. Both panels start in the top left corner, so drag one aside or
+set this one's "Panel corner".
+
 ## What it is not
 
 An analysis tool, not a trading system. It does not open trades, draw entry arrows, or predict
@@ -79,6 +89,10 @@ decisions stay yours. Works on any symbol and any timeframe.
 
 ## Changelog
 
+- v1.8: two fixes. A press that started elsewhere on the chart, to scroll it or to drag one of your lines, picked up
+  the colour key or the dashboard when the mouse passed over it, carried it along, and stopped the chart scrolling
+  until you let go. The key and the dashboard now move only when the press starts on them. MetaTrader shows only the
+  first 63 characters of a setting's name, so some names were cut off. They are shorter now, with the same meaning.
 - v1.7: fixes to the dashboard and to the labels on the chart. The dashboard's M15, H1, H4 and D1 rows now refresh
   when their own timeframe opens a new bar; before, they refreshed only when your chart's bar closed. On W1 and MN
   charts the previous day high and low now move to the new day each day. Chart labels no longer print on top of each

@@ -6,9 +6,9 @@ TickForgeFX makes tools for MetaTrader 5, several with a MetaTrader 4 twin: indi
 
 ### Trade Manager with Risk Sizing and Trailing Stops
 
-Risk-sized entry, break-even, partial closes, a trailing stop and a daily loss limit, in one panel for MetaTrader 5. It manages every trade on the symbol, however it was opened, and stops you for the day when your loss limit is reached.
+Size every trade to your risk, then let your rules manage it. Drag your stop loss on the chart and the lot size is calculated from the risk you choose, with the risk and the reward drawn on the chart and the money written on each line. One button sends the order. From then on break-even, partial closes and a trailing stop run on every tick, and a daily loss limit closes the trades it opened and refuses new entries from its panel once it is reached.
 
-![Exactly what you get: a real short on gold, being managed. The panel, the lines and every number on them are the product running, not a mock-up](screenshots/TradeManagerRS/banners/tmrs-chart-dark.png)
+![Move your stop and the lot size follows: the zones show the money at your stop and your target, with break-even, partial closes, seven trailing modes and the daily and overall loss limits on the same panel](screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/189281). [Full description](products/trade-manager-risk-sizing/PRODUCT_PAGE.md).
 
@@ -141,6 +141,14 @@ Where the volume traded, day by day: a volume profile for each day or session wi
 ![Where the volume traded, day by day: a profile for each day with its POC and value area, and the naked POCs drawn to the right edge with their dates, on EURUSD H1](screenshots/VolumeProfile/banners/vp-hero-dark.png)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/199693) and [MetaTrader 4](https://www.mql5.com/en/market/product/199703). [Full description](products/volume-profile/PRODUCT_PAGE.md).
+
+### Bar Replay and Manual Backtest Simulator
+
+Replay any date in your chart's history, bar by bar, and practise trading it without seeing what comes next. Pick a start on any chart and this MetaTrader 5 indicator rewinds it there, on every timeframe at once, while every indicator on it sees only the bars replayed so far. Play, pause or step, place practice trades with an entry, a stop, a target and a lot sized from your risk, and keep every result.
+
+![Replay any date. Trade what comes next.](screenshots/BarReplay/banners/01-replay-any-date.png)
+
+On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/213774). [Full description](products/bar-replay-simulator/PRODUCT_PAGE.md).
 
 ## Custom work
 

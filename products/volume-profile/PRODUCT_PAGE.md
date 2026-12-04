@@ -46,6 +46,14 @@ Six values in the Data Window, readable with iCustom: the prior day's POC, VAH a
 
 The MetaTrader 4 version draws the same profiles by the same rules, with two differences. MetaTrader 4 has tick volume only. And a fresh MetaTrader 4 terminal holds about a day and a half of one-minute bars, so on charts above M1 the card first says "M1 only since" a recent date; scrolling a one-minute chart back, or the History Center, gives it more, and the indicator picks that up by itself.
 
+## Works with our trade manager
+
+On MetaTrader 5, put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
+chart and its stop snaps to these levels, whichever of them you have switched on here: the POC, VAH and VAL of the
+current and the previous period, and the naked POCs. Drag the stop near one and let go, and it lands a small ATR
+buffer beyond the level. There is nothing to set up here: it reads the lines this indicator draws. Both panels start
+in the top left corner, so drag one aside or set this one's "Panel corner".
+
 ## What it does not do
 
 It does not place trades, give signals, or predict where price goes. It does not split volume into buying and selling, because tick volume has no side, and it does not draw TPO letters. On most forex symbols the volume MetaTrader shows is tick volume, the number of price changes, not traded contracts. It measures where activity sat; the decisions stay yours.

@@ -27,6 +27,14 @@ The levels are taken from your broker's own daily, weekly and monthly candles, s
 
 Get a popup, a sound, a push notification to the MetaTrader mobile app, or an email when price reaches a level. Off by default. Each level announces itself once per day, so a level price is chopping around does not spam you, and a level that takes a new value at the daily, weekly or monthly roll re-arms quietly instead of reading as a fresh touch.
 
+## Works with our trade manager
+
+Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
+chart and its stop snaps to these levels, whichever of them you have switched on here: the previous day's high, low
+and close, the previous week's and month's highs and lows, and the daily and weekly opens. Drag the stop near one and
+let go, and it lands a small ATR buffer beyond the level. There is nothing to set up here: it reads the lines this
+indicator draws. Both panels start in the top left corner, so drag one aside or set this one's "Panel corner".
+
 ## What it does not do
 
 It does not place trades, fire signals, or predict direction. It draws levels and measures distance. The decisions stay yours.
