@@ -146,6 +146,6 @@ suite before release.
 
 ---
 
-Current version: **1.70**
+Current version: **1.80**
 
 On the MQL5 Market: [SMC and ICT Structure Liquidity Dashboard](https://www.mql5.com/en/market/product/182687)

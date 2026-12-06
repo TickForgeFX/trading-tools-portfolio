@@ -14,7 +14,7 @@ A free position manager for MetaTrader 5. Attach it to a chart and it looks afte
 
 Each rule is toggled on or off independently. Run just one, or all three together.
 
-This one manages a trade you already opened. [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) manages it too, with three partial closes and four trailing modes, and adds the two things this one cannot do: it sizes and sends the trade from a stop you drag on the chart, and a daily and overall loss limit closes the trades it opened and refuses new entries when it is reached, with the daily reset at the hour your prop firm uses.
+This one manages a trade you already opened. [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) manages it too, with three partial closes and seven trailing modes, and adds the two things this one cannot do: it sizes and sends the trade from a stop you drag on the chart, and a daily and overall loss limit closes the trades it opened and refuses new entries when it is reached, with the daily reset at the hour your prop firm uses.
 
 ## Trailing behind structure
 
@@ -85,6 +85,9 @@ Built by TickForgeFX.
 
 ---
 
-Current version: **1.60**
+Current version: **1.70**, on MetaTrader 5 and MetaTrader 4
 
-On the MQL5 Market: [Auto Breakeven Trailing Stop and Partial Close](https://www.mql5.com/en/market/product/184556)
+On the MQL5 Market:
+
+- MetaTrader 5: [Auto Breakeven Trailing Stop and Partial Close](https://www.mql5.com/en/market/product/184556)
+- MetaTrader 4: [Auto Breakeven Trailing Stop and Partial Close MT4](https://www.mql5.com/en/market/product/214296)

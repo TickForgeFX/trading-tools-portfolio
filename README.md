@@ -14,7 +14,7 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/189
 
 ### Daily Loss and Drawdown Risk Manager
 
-Put it on one chart and it enforces your daily loss limit and max drawdown across the whole account, whoever opened the trade: you by hand, the phone app, another EA or a copied signal. At the limit it closes every position, deletes every pending order and keeps closing anything opened until the lock ends.
+Enforce your daily loss limit and max drawdown on the whole account, from one chart. Whoever opened the trade, you by hand, the phone app, another EA or a copied signal, it acts at a line you set short of the limit: it closes every position, deletes every pending order and closes anything opened until the lock ends. Optional rules cap the risk on one trade, open positions, lots and trades a day.
 
 ![Your loss limits, enforced: the daily loss and overall drawdown card, acting across the whole account at a line you set short of the limit](screenshots/DailyLossDrawdownRiskManager/banners/rm-hero-dark.png)
 
@@ -22,7 +22,7 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/197
 
 ### Automated Trading Journal
 
-An automated trading journal that splits your account by EA, and then answers why. It is an indicator, so it goes on any chart, even beside the EA running there, and it never trades. It reads the account's history and gives every EA with a closed trade a row: its trades, its net after commission and swap, and a curve of its closed results, with manual trades as a row too. Then it shows each EA's hours and sessions, which of your most active EAs lose on the same days, how the account's fills landed against the price asked, where your prop firm limits stand, how an EA's trading compares with its own backtest, and what every trade would have made at one lot size.
+See which of your EAs is earning its place, and why. An automated trading journal that reads your account's history, with nothing to type in, and gives every EA a row, manual trades too: its trades, its net after costs and a curve. Nine tabs break each one down by symbol, costs, hour, session and its own backtest, beside the account's fills, how your EAs move together and your prop firm limits. It never trades.
 
 ![Every EA on its own row: each EA's trades, net and curve on one card, manual trades as a row, and the room left before each prop firm limit](screenshots/AutomatedTradingJournal/banners/atjpro-hero-dark.png)
 
@@ -48,11 +48,11 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/183
 
 ### Auto Breakeven Trailing Stop and Partial Close
 
-A free position manager for MetaTrader 5. Attach it to a chart and it looks after the trades you already have open: it moves them to break-even, trails the stop as they run, and takes a partial close at your target.
+A free position manager for MetaTrader 5 and MetaTrader 4. Attach it to a chart and it looks after the trades you already have open: it moves them to break-even, trails the stop as they run, and takes a partial close at your target.
 
 ![Manage every trade automatically: break-even, trailing stop and a partial close on the trades you already have open](screenshots/AutoTradeManager/banners/atm-hero-dark.png)
 
-On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/184556). [Full description](products/auto-trade-manager/PRODUCT_PAGE.md).
+On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/184556) and [MetaTrader 4](https://www.mql5.com/en/market/product/214296). [Full description](products/auto-trade-manager/PRODUCT_PAGE.md).
 
 ### SMC and ICT Structure Liquidity Dashboard
 
