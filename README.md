@@ -150,6 +150,14 @@ Replay any date in your chart's history, bar by bar, and practise trading it wit
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/213774). [Full description](products/bar-replay-simulator/PRODUCT_PAGE.md).
 
+### EA Robustness Test and Overfitting Check
+
+Before you trust an EA's backtest, test it on price histories it has never seen and at higher spreads. Attach this MetaTrader 5 tool to the chart of the symbol your EA trades and it builds 50 new histories from real weeks of that symbol, plus copies at higher spread. One Strategy Tester run tests your EA on all of them, and the panel reads the results into one verdict in plain words, with the numbers behind it.
+
+![Test your EA on prices it never saw.](screenshots/RobustnessTest/banners/01-test-on-new-prices.png)
+
+On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/214922). [Full description](products/ea-robustness-test/PRODUCT_PAGE.md).
+
 ## Custom work
 
 Custom work is taken through [MQL5 Freelance](https://www.mql5.com/en/job).
