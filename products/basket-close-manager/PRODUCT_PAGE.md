@@ -39,7 +39,7 @@ It does not open trades, predict direction, or fire buy and sell signals. You pl
 
 **In the Strategy Tester** it opens small sample trades so it has activity to show (a tool that only watches and closes would otherwise do nothing in a backtest). On a live or demo account it never opens a trade.
 
-**Note on scope.** With the magic filter at 0 and "this symbol only" off, the basket is every open position on the account, so the target closes everything. Narrow the scope with the symbol, magic and direction filters if you only want part of your book managed.
+**Note on scope.** With the magic filter at 0 and "Only this chart's symbol" off, the basket is every open position on the account, so the target closes everything. Narrow the scope with the symbol, magic and direction filters if you only want part of your book managed.
 
 Free. Works on any symbol and any timeframe.
 
