@@ -8,7 +8,7 @@ A free position manager for MetaTrader 5. Attach it to a chart and it looks afte
 
 ## What it does
 
-- **Auto break-even.** Once a trade is a set number of points in profit, the stop jumps to entry, with an optional buffer so it locks a few points rather than exactly flat.
+- **Auto break-even.** Once a trade is a set number of points in profit, the stop jumps to entry, with an optional buffer so it locks a few points rather than exactly flat. Switch on "Also cover the trade's commission and swap" and the stop also goes far enough past entry to pay the trade's commission and swap.
 - **Trailing stop, two ways.** After a further threshold the stop starts to follow price. Keep it a **fixed distance** behind, or place it just beyond the **extreme of the last few closed candles** so it tracks structure instead of a set gap. Either way it tightens only when it improves by at least your step, so it never spams tiny changes.
 - **Partial take-profit.** At your target it closes part of the position, any percent you set, once per position, and can move the rest to break-even straight after.
 
@@ -48,7 +48,7 @@ The manager works silently, so this tells you the moment it does something. Get 
 ## Who and what it manages
 
 - **This chart's symbol, or every symbol.** One toggle.
-- **By magic number, or everything.** Manage one EA's trades, or leave it at 0 to manage every position on the account, including trades you placed by hand.
+- **By magic number, or everything.** Manage one EA's trades by its magic number, or leave it at 0 to manage every trade, the ones you placed by hand included: on this chart's symbol, or on the whole account with "Manage only this chart's symbol" off.
 - **Or only your manual trades.** Switch on "Only manage manual trades" and it manages only trades with magic number 0, the number MetaTrader gives a trade you place by hand, so an EA trading under its own number is left alone. Trades from the MetaTrader phone app and the web terminal also carry 0 and are managed too. A trade sent through a trade panel carries that panel's magic number, so it is managed only if the panel uses 0, and this option cannot tell an EA that trades with 0 apart from your own trades.
 - **Works the moment you attach it** to any symbol and any timeframe.
 
@@ -57,15 +57,15 @@ The manager works silently, so this tells you the moment it does something. Get 
 - **No signals, no entries.** It manages risk on open trades. It cannot open a position.
 - **Stops only ever move to protect.** A stop is never loosened, only tightened toward profit.
 - **One partial per position, and it remembers.** The partial-taken state is stored durably, so a reload, recompile or restart can never take a second partial off the same trade.
-- **Respects the broker.** It normalizes volume to the lot step and keeps every stop the broker's minimum distance away, so modifications are accepted.
-- **It tells you when it cannot act, and why.** With algo trading switched off the manager cannot touch a single trade, so the panel says so in red rather than looking like it is working. The same is true of any single rule: if a partial cannot be sent, the panel marks that rule **Unavailable** and prints the reason underneath instead of passing over it in silence.
+- **Respects the broker.** It normalizes volume to the lot step and never sends a stop inside your broker's minimum distance from price.
+- **It tells you when it cannot act, and why.** With algo trading switched off the manager cannot touch a single trade, so the panel says so in red rather than looking like it is working. Break-even and the partial do the same: when break-even's lock sits past its trigger on every trade it manages, or the broker refuses the partial, or every trade still waiting for its partial is too small to split, that row reads **Unavailable** instead of passing over it in silence. The card has one note, at its foot, and it shows one reason at a time.
 
 ## The panel tells you what it has done
 
 The card on your chart is not a list of switches. Each of the three rules shows its trigger and its live state, so you can see at a glance what has already happened to the trades you have open:
 
 - **Break-even, trailing and the partial, each with its own state.** **Waiting**, **Done**, or **Done 1/2** when you are managing several trades at once.
-- **Unavailable, with the reason.** A rule that cannot fire says so and prints why on the line below, rather than showing as switched on while nothing happens.
+- **Unavailable, with the reason.** When the break-even or partial row reads Unavailable, the note at the foot of the card gives the reason, unless another note is showing there, rather than the rule looking switched on while nothing happens.
 - **A Next line.** It names which rule fires next and how far price has to travel to get there, in whatever trigger unit you chose.
 - **Readable at any display scaling** from 100 to 200 percent, and draggable to wherever you want it.
 
@@ -73,11 +73,13 @@ The card on your chart is not a list of switches. Each of the three rules shows 
 
 It does not open trades, predict direction, or fire buy and sell signals. You (or another EA) open the trade, this looks after it.
 
-**In the Strategy Tester** it opens small sample trades so it has activity to show (a manager that only watches would otherwise do nothing in a backtest). On a live or demo account it never opens a trade, it only manages what is already there.
+**In the Strategy Tester** it opens small sample trades, which close at their own target or stop, so the test has activity, and it manages nothing there: a backtest shows no break-even, trailing or partial. On a live or demo account it never opens a trade, it only manages what is already there.
 
 **Note on account type.** On a hedging account each position is managed on its own. On a netting account there is one position per symbol, so adding to it will not trigger a second partial.
 
-**Note on the partial and lot size.** Both sides of a partial have to be a tradable size: the part it closes and the part it leaves open must each be at least your broker's minimum lot. On a symbol with a 0.01 minimum, a 50 percent partial therefore needs a position of 0.02 or more. Below that the partial is skipped rather than sent and rejected, the panel marks the partial rule Unavailable and says why, and break-even and the trailing stop carry on as normal.
+**Note on the partial and lot size.** Both sides of a partial have to be a tradable size: the part it closes and the part it leaves open must each be at least your broker's minimum lot. On a symbol with a 0.01 minimum, a 50 percent partial therefore needs a position of 0.02 or more. Below that the partial is skipped rather than sent and rejected, and break-even and the trailing stop carry on as normal. When every trade still waiting for its partial is too small, the panel marks the partial rule Unavailable, and its note says why when no other note is showing.
+
+**Note on commission and swap.** "Also cover the trade's commission and swap" is off by default, so existing setups are unchanged. Switched on, it adds to the lock the commission the trade paid to open, the same again for closing it, and the swap charged so far. A swap credit counts too, though the stop never ends up closer to entry than your plain buffer. If your broker charges the whole commission when the trade opens, the stop covers a little more than it needs to. Swap charged after the stop has moved is added only with "Move the stop to break-even" on, while the trade is past its trigger, and slippage when the stop is hit is not included. If your broker charges no commission when the trade opens, and books it all on the close or at the end of the day or month, only the swap is covered.
 
 Free. Works on any symbol and any timeframe.
 
@@ -85,7 +87,7 @@ Built by TickForgeFX.
 
 ---
 
-Current version: **1.70**, on MetaTrader 5 and MetaTrader 4
+Current version: **1.80**, on MetaTrader 5 and MetaTrader 4
 
 On the MQL5 Market:
 
