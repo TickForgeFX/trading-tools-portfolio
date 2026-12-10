@@ -64,9 +64,9 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/182
 
 ### Candle Close Countdown Timer
 
-A free countdown for MetaTrader 5. Attach it to any chart and it shows the exact time left on the current candle, a progress bar as the candle forms, and a live countdown for the other timeframes, M5 to D1, at the same time.
+The time left on the candle, **on the price line itself**. A small tag at the current price counts down to the close, filled with the forming candle's colour. A panel in the corner adds a **progress bar** and a live countdown for the other timeframes, M5 to D1, at the same time, and an optional **alert** tells you a set number of seconds before a close.
 
-![Never miss a candle close: the time left on the current candle, a progress bar and a countdown for other timeframes](screenshots/CandleCloseCountdown/banners/ccc-hero-dark.png)
+![See the close on the price: the time left on the candle, on a tag at the current price](screenshots/CandleCloseCountdown/banners/01-close-on-the-price.png)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/184779). [Full description](products/candle-close-countdown/PRODUCT_PAGE.md).
 
