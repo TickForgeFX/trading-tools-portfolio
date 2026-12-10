@@ -63,7 +63,9 @@ the levels; it does the arithmetic and runs your rules.
 ## Break-even, partial closes and trailing stop
 
 - **Break-even** at your trigger, locking a buffer beyond entry, then up to two further steps that lock more as the
-  trade runs.
+  trade runs. Switch on "Also cover the trade's commission and swap" and each lock also pays the trade's commission and
+  the swap charged so far; where price does not leave room for that yet, the plain lock goes in and the stop moves on
+  once price allows.
 - **Up to three partial closes**, each taken from what is left of the position. Drag a partial target on the chart and
   it stays at that price, or type its R on the panel. A trade placed with partial targets set on the panel keeps them,
   even if the settings change later.
@@ -145,6 +147,6 @@ Built by TickForgeFX.
 
 ---
 
-Current version: **2.20**, on MetaTrader 5
+Current version: **2.30**, on MetaTrader 5
 
 On the MQL5 Market: [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281)
