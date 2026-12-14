@@ -6,7 +6,7 @@ TickForgeFX makes tools for MetaTrader 5, several with a MetaTrader 4 twin: indi
 
 ### Trade Manager with Risk Sizing and Trailing Stops
 
-Size every trade to your risk, then let your rules manage it. Drag your stop loss on the chart and the lot size is calculated from the risk you choose, with the risk and the reward drawn on the chart and the money written on each line. One button sends the order. From then on break-even, partial closes and a trailing stop run on every tick, and a daily loss limit closes the trades it opened and refuses new entries from its panel once it is reached.
+Size every trade to your risk, then let your rules manage it. Drag your stop loss on the chart and the lot size is calculated from the risk you choose, with the risk and the reward drawn on the chart and the money written on each line. One button sends the order. From then on break-even, partial closes and a trailing stop run on every tick, it can close your trades, or move their stops to break-even once price allows, before the weekend and before high-impact news, and a daily loss limit closes the trades it opened and refuses new entries from its panel once it is reached.
 
 ![Move your stop and the lot size follows: the zones show the money at your stop and your target, with break-even, partial closes, seven trailing modes and the daily and overall loss limits on the same panel](screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
 
@@ -80,9 +80,9 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/184
 
 ### ICT Killzone and Session Tracker
 
-Know which trading session is live, how long is left, and when the next one opens, with every session's high and low drawn on the chart. ICT Killzone and Session Tracker puts the trading day on your chart in GMT, so it reads the same on any broker, and it can alert you the moment a session or killzone opens or closes.
+See the four ICT killzones and the four main trading sessions on your chart, each session's range measured, and a card that shows what is live now. The killzones are shaded behind the candles on New York time, each session gets a box from its high to its low with its size in points where it fits, and the card lists everything open now with its time left, then what opens next. Daylight saving is handled for every city, so nothing needs re-timing twice a year.
 
-![Which session is live, and how long is left: Sydney, Tokyo, London and New York on one card, counting down in GMT](screenshots/SessionKillzoneTracker/banners/skt-hero-dark.png)
+![Know which killzone you are in: the card shows the London Close killzone live with its time left, New York's session beside it, then what opens next, over the killzone columns and the session boxes on the chart](screenshots/SessionKillzoneTracker/banners/01-killzones-live.png)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/183024). [Full description](products/session-killzone-tracker/PRODUCT_PAGE.md).
 

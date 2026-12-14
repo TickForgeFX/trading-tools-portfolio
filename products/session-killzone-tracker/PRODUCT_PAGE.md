@@ -1,50 +1,61 @@
 # ICT Killzone and Session Tracker
 
-![Which session is live, and how long is left: Sydney, Tokyo, London and New York on one card, counting down in GMT](../../screenshots/SessionKillzoneTracker/banners/skt-hero-dark.png)
+![Know which killzone you are in: the card shows the London Close killzone live with its time left, New York's session beside it, then what opens next, over the killzone columns and the session boxes on the chart](../../screenshots/SessionKillzoneTracker/banners/01-killzones-live.png)
 
-![Every session's high and low, boxed, in the outline style you pick](../../screenshots/SessionKillzoneTracker/banners/skt-boxes-dark.png)
+See the four ICT killzones and the four main trading sessions on your chart, each session's range measured, and a card
+that shows what is live now. The killzones are shaded behind the candles on New York time, each session gets a box from
+its high to its low with its size in points where it fits, and the card lists everything open now with its time left,
+then what opens next. Daylight saving is handled for every city, so nothing needs re-timing twice a year.
 
-Know which trading session is live, how long is left, and when the next one opens, with every session's high and low drawn on the chart. **ICT Killzone and Session Tracker** puts the trading day on your chart in GMT, so it reads the same on any broker, and it can **alert you the moment a session or killzone opens or closes**. No signals, no repaint.
+## The four ICT killzones
 
-## What it shows
+Asian 20:00 to 00:00, London Open 02:00 to 05:00, New York Open 07:00 to 10:00 and London Close 10:00 to 12:00, New York
+time, the times most often given for them. They follow US daylight saving on their own. Drawn as soft columns the full
+height of the chart, behind the candles, so they mark time without covering price, each named at the top where its
+column has room. Each has its own switch, name, times and colour, and one setting sets how strong the shade is.
 
-- **Live session panel** with a GMT clock and a row for Sydney, Tokyo, London and New York, each showing active with the time left, or how long until it opens. The active session is highlighted in its colour.
-- **Session range boxes** drawn from each session's high to its low across its hours, labelled and colour-coded, for the last few days. The current session's box grows in real time.
+## Session boxes, measured
 
-## Set to your killzones
+Sydney, Tokyo, London and New York, each boxed from its high to its low across its hours, for the last 1 to 14 days.
+Only bars that open inside the session count, so a box never takes in the bar after its close, or Friday's last bar
+into a weekend. Each box says how big the session was, such as "London 472 pts", where the box has room for it, and the
+live session's box grows as it trades. Outlined or filled, in four outline styles.
 
-The session times are plain GMT inputs. Leave them on the defaults for the standard sessions, or set your exact killzone windows, for example a London killzone of 07:00 to 10:00 GMT. The labels are editable too, so the panel and the boxes read the way you trade.
+## The card: what is live, and what is next
 
-## Automatic daylight saving
+Under Live, every session and killzone open now with its time left, so the London and New York overlap shows both.
+Under Opens next, the rest, soonest first. Its clock reads GMT, New York time, your broker's server time or your
+computer's time. Outside your broker's weekly hours for the symbol it says Market closed and counts down to each session
+and killzone. Draggable and lockable, kept on the chart, in the corner you choose, or hidden.
 
-You never re-time it twice a year. Each session carries a daylight-saving rule (Europe, US, Australia, or none for Tokyo) and shifts by an hour through its local summer, so the panel and the boxes stay correct year-round. On by default, and optional if you would rather drive the times manually.
+## On the clocks they belong to
 
-## Optional session alerts, quiet when the market is
+The killzones stay on New York's clock all year; each session follows its own city's daylight-saving rule (Europe, US,
+Australia, or none for Tokyo). Everything is drawn at your broker's chart time: on a GMT+2 broker in winter the London
+box starts at 10:00 on the chart, which is 08:00 GMT. In the Strategy Tester, where MetaTrader gives every clock the
+server's time, it takes your broker's clock as GMT+2, GMT+3 in US summer, and two tester-only inputs set any other fixed
+offset.
 
-Get a popup, a sound, a push notification to the MetaTrader mobile app, or an email the instant a session or killzone opens or closes. Off by default.
+## Alerts, quiet when the market is
 
-Session times are only clock arithmetic, so a naive tool announces London opening on a Saturday morning. This one asks your broker which hours it actually quotes your symbol and stays silent outside them, so a closed weekend produces no alerts at all. At the Sunday reopen a session that is already running announces its open, and nothing announces a close that happened while you were away. Run it on several charts and you get one alert, not one per chart, because a session opening is a fact about the clock rather than about a symbol.
-
-## Correct on any broker clock
-
-The panel reasons in GMT and the boxes are converted to your server's clock before they are drawn, so on a GMT+3 broker the London box starts at 10:00 on the chart while the panel reads 08:00 GMT. Same moment, two clocks, both correct.
+A popup, a sound, a push notification or an email when a session or killzone opens or closes, with the killzones in or
+out. Off by default. It asks your broker which hours it quotes your symbol each week and stays silent outside them (a
+holiday is not in that weekly table), and several charts give one alert, not one per chart.
 
 ## Works with our trade manager
 
 Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281) on the same
-chart and its stop snaps to these levels, whichever of them you have switched on here: each session's high and low.
-Drag the stop near one and let go, and it lands a small ATR buffer beyond the level. There is nothing to set up here:
-it reads the lines this indicator draws. Both panels start in the top left corner, so drag one aside or set this one's
-"Panel corner".
+chart and its stop snaps to each session's high and low drawn here: drag the stop near one and let go, and it lands a
+small ATR buffer beyond the level.
 
-## What it does not do
+## Good to know
 
-It does not place trades, fire signals, or predict direction. It tracks sessions and draws their ranges. The decisions stay yours.
-
-Works on any symbol, and is best on intraday timeframes (M1 to H1) where the session ranges matter. Free to use.
+The boxes and columns are drawn up to H4 and are best from M1 to H1; on H4 each box is measured from the hourly bars. On
+D1 and above only the card is shown. A finished session's box is measured once and left alone. It never trades and gives
+no signals: it tells the time of the trading day and measures each session's range. Free to use.
 
 ---
 
-Current version: **1.20**
+Current version: **1.30**
 
 On the MQL5 Market: [ICT Killzone and Session Tracker](https://www.mql5.com/en/market/product/183024)
