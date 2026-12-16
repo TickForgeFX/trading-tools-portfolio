@@ -38,6 +38,6 @@ The panel is draggable, lockable, and cannot be dragged off the chart; choose it
 
 ---
 
-Current version: **1.30**
+Current version: **1.40**
 
 On the MQL5 Market: [Candle Close Countdown Timer](https://www.mql5.com/en/market/product/184779)
