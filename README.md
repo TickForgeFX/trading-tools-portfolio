@@ -136,9 +136,9 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/204
 
 ### Volume Profile with Value Area and Naked POC
 
-Where the volume traded, day by day: a volume profile for each day or session with its POC, value area high and value area low, and the naked POCs the market has not been back to, drawn to the right edge with their dates and prices. Built from one-minute bars on every timeframe, so the levels are the same on M5 and on H4, and a finished day's levels do not move.
+Where the volume traded: a volume profile for each day, session, week or month with its POC, value area high and value area low, and the naked POCs the market has not been back to, drawn to the right edge with their dates and prices. Built from one-minute bars on every timeframe, so the levels are the same on M5 and on H4, and a finished period's levels stay put once the history behind them is loaded.
 
-![Where the volume traded, day by day: a profile for each day with its POC and value area, and the naked POCs drawn to the right edge with their dates, on EURUSD H1](screenshots/VolumeProfile/banners/vp-hero-dark.png)
+![See where the volume traded: the levels around price in one card, each joined to its line on the chart, with the day's profile, its POC and its value area](screenshots/VolumeProfile/banners/01-where-volume-traded.png)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/199693) and [MetaTrader 4](https://www.mql5.com/en/market/product/199703). [Full description](products/volume-profile/PRODUCT_PAGE.md).
 
