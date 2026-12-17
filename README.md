@@ -30,7 +30,7 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/206
 
 ### Spread Swap and Broker Conditions Panel
 
-Before you place a trade, this tells you what it will actually cost you: the spread and your commission converted into your account currency, at the lot size you are about to trade, on this broker and this symbol.
+Know your trading costs before you place a trade: the spread and your commission in your account currency at the lot size you trade, the swap per night, the margin, and the stop level and lot step that make a broker reject an order, on one card on your chart.
 
 ![What will this trade cost: spread and commission converted into your account currency at your lot size, on the chart](screenshots/BrokerConditionsPanel/banners/bcp-cost-dark.png)
 

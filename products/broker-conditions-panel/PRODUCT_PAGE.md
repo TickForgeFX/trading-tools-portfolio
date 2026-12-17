@@ -4,64 +4,64 @@
 
 ![The same spread at two sizes: ten points costs 10.00 at 1 lot and 20.00 at 2 lots](../../screenshots/BrokerConditionsPanel/banners/bcp-sizes-dark.png)
 
-Before you place a trade, this tells you what it will actually cost you: the spread and your commission converted into your account currency, at the lot size you are about to trade, on this broker and this symbol.
+**Know your trading costs before you place a trade.** The spread and your commission in your account currency at the lot size you trade, the swap per night, the margin, and the stop level and lot step that make a broker reject an order, on one card on your chart. The spread is live, with a bar that shows where it sits between the lowest and highest it has seen today.
 
-**MetaTrader already shows you the raw numbers.** Right-click a symbol, open Specification, and the spread, the swap and the stop level are all there, free. What that dialog will not do is turn any of it into money at your size, and it will not sit on the chart and watch the spread move while you wait for a fill. That is what this is for.
+It never trades: it is an indicator that reads the symbol and does the arithmetic, and nothing on it can move your account. MetaTrader's Specification window lists the raw numbers for free. What it does not do is turn them into money at your size, or keep the spread in view while you wait for an entry. That is what this is for.
 
-**It never guesses.** Every figure on the card comes from the terminal or from a number you typed. Where a value cannot be converted, it prints the figure the broker gave and names the unit instead of quietly showing you a wrong one.
+## What you get
 
-## The number at the top is the whole point
+- **Trading cost calculator.** The cost to open, in your account currency: the spread cost plus your commission at the lot size you set, with the spread shown on the row under it in points and in money.
+- **Live spread monitor.** A bar between the lowest and highest spread seen today, a mark at the average, and one word for where it sits now: Tight, Normal or Wide, or Steady until it first moves.
+- **Swap calculator.** What one night costs or pays, long and short, in your account currency at your lot size, also where your broker quotes the swap in another currency or as a yearly percentage.
+- **Margin calculator.** What your lot size ties up, for currency pairs, metals, indices, oil and gas, crypto, stocks and futures, from the symbol's own contract terms, and your account leverage where MetaTrader uses it.
+- **Stop level and lot step.** The distance inside which your broker rejects a stop, and the step your size has to fit.
+- **Support from the developer.** Questions in the comments or by MQL5 message get a reply from me.
 
-Cost to open, in your account currency, for the lot size you set. It is the spread cost plus your commission, and the row underneath shows the spread as both points and money so you can see which half is which. Set your lot size to what you actually trade and the figure is yours, not an example.
+## Spread and commission in money
 
-- **Spread, in points and in money, on one row.** Twelve points means nothing until you know it is twelve dollars at your size on this pair.
-- **Commission is a field you fill in once**, because no broker exposes it to the terminal. Leave it empty and the card says **Not set** rather than printing a zero that would read as "this broker is free".
-- **Five-digit and three-digit quotes, indices, metals, crypto and cross pairs, not just the majors**, because the conversion is built from the symbol's own tick value and tick size rather than assuming a dollar a point.
+- The figure at the top is the cost to open: the spread cost plus your commission, for the lot size you set. Set it to the size you really trade and the figure is yours, not an example. Twelve points means nothing until you know what it is in money: twelve dollars on one lot of EURUSD.
+- Commission is a field you fill in once, because MetaTrader gives a program no way to read it before you trade. Leave it at zero and the card says **Not set**, rather than a zero that would read as "this broker is free".
+- Five-digit and three-digit quotes, indices, metals, crypto and cross pairs, not only the majors: the money comes from the symbol's own tick value and tick size, never from a dollar a point.
 
-## The spread is the only thing on this card that moves, so it gets the bar
+## Live spread monitor
 
-A strip under the cost shows where the live spread sits between the lowest and highest it has been since you attached the panel, with a marker for the session average. Under it, one word: **Steady** before the spread has moved at all, then **Tight**, **Normal** or **Wide**. The word is there so the state is readable without relying on the colour.
+- The spread is the figure on the card that moves most, so it gets a spread indicator of its own, the bar: where the live spread sits between the lowest and highest the card has seen, with a mark at the average.
+- Under it, one word: **Steady** before the spread has moved at all, then **Tight**, **Normal** or **Wide**, so the state reads without relying on the colour.
+- The range starts when you attach the card or change the timeframe, and resets at your broker's midnight, and the caption says which, **Since attach** or **Since 00:00**, so the range is never older than it claims. The card measures the range itself from the moment it starts, so it never shows one it did not see.
+- This is the part that matters around a news release or a session open, when the Specification window cannot tell you what the spread is doing right now.
 
-- The range resets at your broker's midnight, and the caption says whether it is measuring since you attached (**Since attach**) or since 00:00 (**Since 00:00**), so the number is never older than it claims.
-- This is the part that matters around a news release or a session open, when the number in the Specification dialog is already out of date by the time you have read it.
+## Swap, margin, stop level and lot step
 
-## Broker conditions, converted where they can be
+- **Swap long and short**, in money, for one ordinary night at your lot size. Brokers quote it in points, as an amount in some currency, or as a percentage a year, and the card turns each of them into your account currency where there is a rate for it. A yearly percentage is divided over 360 days, the way MetaTrader's own Strategy Tester charges it.
+- **Margin** for your lot size, worked the way MetaTrader works it for almost every kind of symbol, with the fixed margin where your broker sets one. Checked against MetaTrader's own answer on more than 500 symbols of one broker, and the kinds that broker does not have on test symbols.
+- **Stop level**: the distance inside which the broker will reject your stop. It is the one that catches people out on gold and indices.
+- **Lot step**: the step your size has to fit, because the broker only takes sizes that are a multiple of it.
 
-- **Swap long and short, in money, per night, at your lot size**, where the broker quotes it in a form that can be converted. Where it cannot be, the card shows the broker's own figure and names the unit, because an interest rate shown as dollars would be a guess.
-- **Margin for your lot size**, computed from the symbol's own contract terms and your account leverage. Checked against the platform's own answer on eight symbols including cross pairs, indices and metals.
-- **Stop level**, which is the distance inside which the broker will simply reject your stop. This is the one that ambushes people on gold and indices.
-- **Lot step**, because a size the broker will round is a size you did not choose.
+## It never guesses
 
-## What it is not
+Every figure on the card comes from the terminal or from a number you typed. Where a value cannot be converted, it prints the figure the broker gave and names the unit, and where there is nothing to work a cost or a margin from it says **Unavailable**, instead of quietly showing a wrong one. It is not a position size calculator either: for the lot size that risks a percent of your account at a given stop, we publish [one free](https://www.mql5.com/en/market/product/183000). That one sizes the position. This one prices it.
 
-It places no trades, sends no orders and has no opinion about direction. It reads the symbol, does the arithmetic and shows you the answer. Nothing on it can move your account.
+## Good to know
 
-It is also not a position size calculator. If you want the lot size for a percentage of your account at a given stop distance, that is a different tool and we publish one free. **That one sizes the position. This one prices holding it.**
+- Two inputs that matter: **Lot size to price**, the size every money figure is computed for, and **Commission per lot, round turn (0 = not set)**. The rest show and place the card.
+- Open the card in any corner of the chart with **Panel corner**, or drag it anywhere. It stops at every edge with all of itself on screen, and it does not pan the chart while you move it. **Lock the panel in place (disable drag)** keeps it where it is.
+- Readable at every Windows display scaling from 100 to 200 percent, on a light chart or a dark one.
+- Two sizes at once: attach it twice with different lot sizes and give the second another **Panel corner**, so the two cards do not open on top of each other on a chart wide enough for both.
+- Lot sizes below 0.01, which some brokers offer on crypto and stocks, are shown in full.
+- No login and no server: nothing leaves your terminal.
+- On MetaTrader 5 and MetaTrader 4, the same card; on MetaTrader 4 the margin is the platform's own figure and a yearly swap stays a rate.
 
-## Built to stay out of the way
+## About the demo
 
-- Drag it anywhere on the chart with the mouse. It stops at every edge with all of itself still on screen, and it does not pan the chart while you are moving it.
-- Readable at every Windows display scaling from 100 percent through 200 percent. The geometry is measured against the same Windows text engine MetaTrader draws with, so rows do not overlap on a high resolution laptop.
-- Charcoal card with a single accent, on a light chart or a dark one.
-- Set your lot size and your commission once and it remembers nothing else. There is no account connection, no server, no data leaves your terminal.
+On the MQL5 Market a paid product's demo runs only in the Strategy Tester. Run it in a visual test on any symbol: the swap, the stop level and the lot step there are your broker's own, and the margin is your broker's at the leverage and in the currency you set in the tester, so the figures are yours rather than a sample, and the spread moves with the tester's prices.
 
-## MT5 and MT4
+## Support
 
-Both platforms, same card, same arithmetic. This listing is the MetaTrader 5 build.
-
-## Every input, and there are not many
-
-- **Lot size to price**: the size every money figure on the card is computed for.
-- **Commission per lot, round turn**: your broker's commission. Leave at zero and the card says **Not set**.
-- **Show the panel**, **Lock the panel in place**, **Panel corner**, and the X and Y offsets.
-
-## Two sizes at once, if you want them
-
-Attach it twice with different lot sizes and you get two independent cards, so you can see what 1 lot costs beside what 2 lots costs. Give the second one a different **Panel Y offset** before you press OK, otherwise both open in the same place and sit on top of each other.
+Ask in the product's comments on MQL5 or by MQL5 message and you get a reply from me, not a support desk. A bug report gets a fix rather than a workaround.
 
 ---
 
-Current version: **1.0**, on MetaTrader 5 and MetaTrader 4
+Current version: **1.10**, on MetaTrader 5 and MetaTrader 4
 
 On the MQL5 Market:
 
