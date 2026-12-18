@@ -1,10 +1,10 @@
 # Trade Manager with Risk Sizing and Trailing Stops
 
-![Move your stop and the lot size follows: the zones show the money at your stop and your target, with break-even, partial closes, seven trailing modes and the daily and overall loss limits on the same panel](../../screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
+![Move your stop and the lot size follows: the zones show the money at your stop and your target, with break-even, partial closes, eight trailing modes and the daily and overall loss limits on the same panel](../../screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
 
 ![The money at every line before you click: -100.00 (1.00%) at the stop, TP 1 50% +50.00 then break-even, the rest +100.00 (2.0R), from a lot of 0.10 for 100.00 of risk](../../screenshots/TradeManagerRS/banners/02-money-at-every-line.png)
 
-![Stops land beyond your levels: let go near a line you drew and the stop lands 0.3 ATR beyond it by default, its label reading Stop: beyond Support](../../screenshots/TradeManagerRS/banners/08-stop-beyond-your-levels.png)
+![The exits at your levels: At Levels puts the target and the partial targets just before the lines you drew, each label naming its line](../../screenshots/TradeManagerRS/banners/05-at-your-levels.png)
 
 **Size every trade to your risk, then let your rules manage it.** Drag your stop loss on the chart and the lot size is
 calculated from the risk you choose, with the risk and the reward drawn on the chart and the money written on each
@@ -24,7 +24,7 @@ the levels; it does the arithmetic and runs your rules.
 - **Order panel in tabs.** Type your risk, how the stop is set and your partial targets right on the panel. The button
   names the order before it goes, for example "Buy 0.06". A second click confirms, on by default, and one press is one
   order, so a double click cannot open a second trade.
-- **Trade manager.** Break-even, up to three partial targets you can drag on the chart, and seven trailing stop modes,
+- **Trade manager.** Break-even, up to three partial targets you can drag on the chart, and eight trailing stop modes,
   with Close All, Close 50%, Set BE, Close Winners and Close Losers on the panel.
 - **Daily loss limit and drawdown limit.** When either is reached, it cancels its waiting orders, refuses new entries
   from its panel and, by default, closes the trades it opened.
@@ -35,7 +35,7 @@ the levels; it does the arithmetic and runs your rules.
   to break-even once price allows, before the weekend, when your trading hours end, or before a news release on
   MetaTrader's own economic calendar. Cancel this tool's pending orders left unfilled, and close a trade after a number
   of candles.
-- **Support from the developer.** A user guide, 14 ready-made presets, and answers from me, not a support desk.
+- **Support from the developer.** A user guide, 15 ready-made presets, and answers from me, not a support desk.
 
 ## Position sizing
 
@@ -77,11 +77,21 @@ the levels; it does the arithmetic and runs your rules.
 - **Up to three partial closes**, each taken from what is left of the position. Drag a partial target on the chart and
   it stays at that price, or type its R on the panel. A trade placed with partial targets set on the panel keeps them,
   even if the settings change later.
-- **Seven trailing modes**: a fixed distance, an ATR multiple, Chandelier, the last N candles, a moving average, the
-  Parabolic SAR, or a share of the trade's best profit.
-- **Triggers** in points, ATR multiples, R multiples or your account currency. On a trade it did not open, R is taken
-  from the stop it finds on that trade and then kept, but not while that trade is already further in profit than the
-  stop's distance. It never widens a stop.
+- **Eight trailing modes**: a fixed distance, an ATR multiple, Chandelier, the last N candles, a moving average, the
+  Parabolic SAR, a share of the trade's best profit, or level to level, beyond each level price clears once the trail
+  has started.
+- **Exit Style**: Quick, Balanced or Runner sets break-even, the partial closes, the trailing stop and the target in one
+  press, all in R. A style changes how a trade ends; it is not an edge.
+- **At Levels** on the Targets tab puts the take profit just before the first level 1R or more beyond the entry (with
+  Keep the target at that R switched off; it is on by default), and the partial targets before the levels in between.
+- **On Close** holds the entry until a candle closes beyond your entry line, then sends it at market, sized for your
+  risk at that price.
+- **The panel in eleven languages**, your terminal's own by default. The inputs, alerts and the Experts log are in
+  English.
+- **Triggers** in points, ATR multiples, R multiples or your account currency, R by default. R is the trade's own risk,
+  from its entry to its first stop; a trade with no stop counts 1R as 1.5 times the ATR, by default. On a trade it did
+  not open, R is taken from the stop it finds on that trade and then kept, but not while that trade is already further
+  in profit than the stop's distance. It never widens a stop.
 - **Every trade on the symbol**, from the panel, by hand, from the phone app or by another EA, or only the trades it
   opened.
 
@@ -189,16 +199,16 @@ run on to the safety stop, so a trade can lose more than your stop allowed.
 
 On this market a paid product's demo runs only in the Strategy Tester. Place a trade from the panel there and watch
 break-even, the partial closes and the trailing stop run as the test advances. The tester sends an Expert Advisor no
-mouse or keyboard events, so the lines cannot be dragged, the snap cannot be tried, and hotkeys and the panel's number
-fields do nothing there: set the stop in Points or ATR mode and those values in the inputs, and see the snap in the
-gallery. Alerts are not delivered in the tester, and the economic calendar does not exist there, so news protection
+mouse or keyboard events, so the lines cannot be dragged, the stop cannot be placed by a level, and hotkeys and the
+panel's number fields do nothing there: move the stop with the Tighter and Wider buttons, shown only there, or set it in
+Points or ATR mode, and set those values in the inputs. Alerts are not delivered in the tester, and the economic calendar does not exist there, so news protection
 does nothing in a test and its tile says "No data". In a non-visual run on a netting account funded under 2000, which is
 how this market's automated check runs it, it opens minimum-lot sample trades by itself and says so in the journal; in
 a visual run it never trades unless you press a button.
 
 ## Support
 
-After you buy, send me an MQL5 message for the user guide, a PDF that explains every input, and the 14 presets.
+After you buy, send me an MQL5 message for the user guide, a PDF that explains every input, and the 15 presets.
 Questions in the comments or by MQL5 message get a reply from me, and a bug report gets a fix rather than a
 workaround.
 
@@ -206,6 +216,6 @@ Built by TickForgeFX.
 
 ---
 
-Current version: **2.40**, on MetaTrader 5
+Current version: **2.50**, on MetaTrader 5
 
 On the MQL5 Market: [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281)
