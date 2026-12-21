@@ -6,9 +6,9 @@ TickForgeFX makes tools for MetaTrader 5, several with a MetaTrader 4 twin: indi
 
 ### Trade Manager with Risk Sizing and Trailing Stops
 
-Size every trade to your risk, then let your rules manage it. Drag your stop loss on the chart and the lot size is calculated from the risk you choose, with the risk and the reward drawn on the chart and the money written on each line. One button sends the order. From then on break-even, partial closes and a trailing stop run on every tick, it can close your trades, or move their stops to break-even once price allows, before the weekend and before high-impact news, and a daily loss limit closes the trades it opened and refuses new entries from its panel once it is reached.
+Size every trade to your risk, then let your rules manage it. Drag your stop loss on the chart and the lot size is calculated from the risk you choose, with the risk and the reward drawn on the chart and the money written on each line. One button sends the order, or one click on the chart where the stop goes, with Click Entry armed. From then on break-even, partial closes and a trailing stop run on every tick, it can close your trades, or move their stops to break-even once price allows, before the weekend and before high-impact news, and a daily loss limit closes the trades it opened and refuses new entries from its panel once it is reached.
 
-![Move your stop and the lot size follows: the zones show the money at your stop and your target, with break-even, partial closes, eight trailing modes and the daily and overall loss limits on the same panel](screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
+![Move your stop and the lot size follows: real screens on gold, the stop dragged from 9.97 to 19.94 under the entry and the lot going from 0.10 to 0.05, the risk at the stop 99.70 (1.00%) in every frame](screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/189281). [Full description](products/trade-manager-risk-sizing/PRODUCT_PAGE.md).
 

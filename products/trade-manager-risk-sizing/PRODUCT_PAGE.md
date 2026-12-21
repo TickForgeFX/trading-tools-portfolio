@@ -1,14 +1,14 @@
 # Trade Manager with Risk Sizing and Trailing Stops
 
-![Move your stop and the lot size follows: the zones show the money at your stop and your target, with break-even, partial closes, eight trailing modes and the daily and overall loss limits on the same panel](../../screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
+![Move your stop and the lot size follows: real screens on gold, the stop dragged from 9.97 to 19.94 under the entry and the lot going from 0.10 to 0.05, the risk at the stop 99.70 (1.00%) in every frame](../../screenshots/TradeManagerRS/banners/01-move-the-stop.gif)
 
-![The money at every line before you click: -100.00 (1.00%) at the stop, TP 1 50% +50.00 then break-even, the rest +100.00 (2.0R), from a lot of 0.10 for 100.00 of risk](../../screenshots/TradeManagerRS/banners/02-money-at-every-line.png)
+![The money at every line before you click: -95.00 (0.95%) at the stop, half off at 1R +47.50 then breakeven, the rest at 2R +95.00, from a lot of 0.10 sized for 1% risk](../../screenshots/TradeManagerRS/banners/02-money-at-every-line.png)
 
-![The exits at your levels: At Levels puts the target and the partial targets just before the lines you drew, each label naming its line](../../screenshots/TradeManagerRS/banners/05-at-your-levels.png)
+![Exits just before your levels: three lines drawn as a trader draws them; At Levels puts the target and both partial targets just under them](../../screenshots/TradeManagerRS/banners/06-at-your-levels.png)
 
 **Size every trade to your risk, then let your rules manage it.** Drag your stop loss on the chart and the lot size is
 calculated from the risk you choose, with the risk and the reward drawn on the chart and the money written on each
-line. One button sends the order. From then on break-even, partial closes and a trailing stop run on every tick, it
+line. One button sends the order, or one click on the chart where the stop goes, with Click Entry armed. From then on break-even, partial closes and a trailing stop run on every tick, it
 can close your trades, or move their stops to break-even once price allows, before the weekend and before high-impact
 news, and a daily loss limit closes the trades it opened and refuses new entries from its panel once it is reached.
 
@@ -41,6 +41,10 @@ the levels; it does the arithmetic and runs your rules.
 
 - Drag the stop anywhere and the lot size recomputes, so one percent is one percent whether the stop is ten points
   away or two hundred.
+- **Click Entry**: press Arm on the Plan tab (or Shift and C, with keyboard shortcuts on), then click the chart where
+  your stop goes, under your entry for a buy or over it for a sell. The trade goes as the order button would send it,
+  sized for your risk and through the same checks; arming counts as the first press, so the click needs no second one.
+  One arm is one click; Escape or 30 seconds without a click disarms it. On a live chart only.
 - Prefer a rule to a drag? Set the stop a fixed number of points or an ATR multiple behind price, and lock the take
   profit to a reward-to-risk multiple.
 - It sizes with the loss value your broker uses, which on many CFDs and crosses differs from the profit value. A stop
@@ -199,7 +203,7 @@ run on to the safety stop, so a trade can lose more than your stop allowed.
 
 On this market a paid product's demo runs only in the Strategy Tester. Place a trade from the panel there and watch
 break-even, the partial closes and the trailing stop run as the test advances. The tester sends an Expert Advisor no
-mouse or keyboard events, so the lines cannot be dragged, the stop cannot be placed by a level, and hotkeys and the
+mouse or keyboard events, so the lines cannot be dragged, the stop cannot be placed by a level or by Click Entry, and hotkeys and the
 panel's number fields do nothing there: move the stop with the Tighter and Wider buttons, shown only there, or set it in
 Points or ATR mode, and set those values in the inputs. Alerts are not delivered in the tester, and the economic calendar does not exist there, so news protection
 does nothing in a test and its tile says "No data". In a non-visual run on a netting account funded under 2000, which is
@@ -216,6 +220,6 @@ Built by TickForgeFX.
 
 ---
 
-Current version: **2.50**, on MetaTrader 5
+Current version: **2.60**, on MetaTrader 5
 
 On the MQL5 Market: [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281)
