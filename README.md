@@ -56,9 +56,9 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/184
 
 ### SMC and ICT Structure Liquidity Dashboard
 
-This Smart Money Concepts (SMC) and ICT indicator marks market structure with BOS and CHoCH, order blocks, fair value gaps, liquidity, premium and discount, and the trading sessions on your chart, then sums up the picture in one dashboard: your chart's own structure first, then M15, H1, H4 and D1. Detection runs on closed bars, so nothing repaints.
+This Smart Money Concepts (SMC) and ICT indicator marks market structure with BOS and CHoCH, order blocks, fair value gaps, liquidity, premium and discount, and the trading sessions on your chart, then sums up the picture in one dashboard: your chart's own structure first, then M15, H1, H4 and D1. It also draws the order blocks and fair value gaps of a higher timeframe on the same chart, each tagged with its timeframe. Detection runs on closed bars, so nothing repaints.
 
-![The whole structure, one clean read: the multi-timeframe dashboard beside the chart it reads](screenshots/SMC/banners/smc-hero-dark.png)
+![Structure marked as each bar closes: a break of structure and an H1 order block on a gold M15 chart](screenshots/SMC/banners/01-structure-as-bars-close.gif)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/182687). [Full description](products/smart-money-concepts/PRODUCT_PAGE.md).
 

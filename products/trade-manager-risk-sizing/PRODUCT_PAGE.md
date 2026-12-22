@@ -181,6 +181,8 @@ levels](https://www.mql5.com/en/market/product/183203), [pivot points](https://w
 [volume profile](https://www.mql5.com/en/market/product/199693), [ICT
 killzones](https://www.mql5.com/en/market/product/183024), [round
 numbers](https://www.mql5.com/en/market/product/184780) and [ADR](https://www.mql5.com/en/market/product/183839).
+With version 1.90 or later of the SMC and ICT one, the higher timeframe order blocks and fair value gaps it draws are
+read as levels too, each named with its timeframe, like "H4 bullish OB".
 
 ## A hidden stop, with a real stop at your broker
 
@@ -220,6 +222,6 @@ Built by TickForgeFX.
 
 ---
 
-Current version: **2.60**, on MetaTrader 5
+Current version: **2.70**, on MetaTrader 5
 
 On the MQL5 Market: [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com/en/market/product/189281)

@@ -1,8 +1,8 @@
 # SMC and ICT: Structure, Liquidity, Dashboard
 
-![The whole structure, one clean read: the multi-timeframe dashboard beside the chart it reads](../../screenshots/SMC/banners/smc-hero-dark.png)
+![Structure marked as each bar closes: a break of structure and an H1 order block on a gold M15 chart](../../screenshots/SMC/banners/01-structure-as-bars-close.gif)
 
-![The indicator on a real XAUUSD M15 chart: structure, zones, liquidity, premium and discount, sessions, the colour key and the dashboard](../../screenshots/SMC/banners/smc-xauusd-dark.png)
+![H4 order blocks and fair value gaps drawn on an H1 chart, outlined and tagged, beside the chart's own filled order block](../../screenshots/SMC/banners/02-h4-zones-on-your-h1-chart.png)
 
 The whole structure, one clean read. This Smart Money Concepts (SMC) and ICT indicator for
 MetaTrader 5 marks market structure with BOS and CHoCH, order blocks, fair value gaps,
@@ -19,6 +19,10 @@ runs on closed bars, so nothing repaints.
   price mitigates it. Mitigated blocks hide, fade or stay, as you choose.
 - **Fair value gaps**: the three-candle imbalance, with an optional minimum size. Gaps that overlap
   within a few bars merge into one zone.
+- **Higher timeframe zones**: the order blocks and fair value gaps of a higher timeframe on the same
+  chart, outlined without a fill and tagged with it, like "H4 OB" or "H4 FVG". Auto takes the next one
+  up of M15, H1, H4 and D1, or you pick one. The nearest to price are shown, two of each kind per side
+  by default.
 - **Liquidity**: buy-side and sell-side levels at the swing highs and lows (unswept only, by
   default), with equal highs and lows as an option.
 - **Premium and discount**: the current dealing range split at equilibrium, with an optional OTE
@@ -55,7 +59,10 @@ newer one, and the premium and discount bracket moves with the newest bars. At t
 of the scan (the most recent 1,500 bars by default), older structure is re-read as the window
 moves on. Labels are laid out again at each bar close and whenever you zoom, scroll or resize the
 chart: a label can move a little, two liquidity labels on one level share one, and a label with no
-room hides until there is room. This changes where a label sits, not what it marks.
+room hides until there is room. This changes where a label sits, not what it marks. Higher timeframe
+zones follow the same rules on their own bars: on H4, for example, they change only when an H4 bar
+closes. A zone goes once an H4 bar that traded into it has closed, and of the rest the nearest to
+price at that close are the ones shown.
 
 ## Make it yours
 
@@ -77,7 +84,8 @@ Put our [Trade Manager with Risk Sizing and Trailing Stops](https://www.mql5.com
 chart and its stop snaps to these levels, whichever of them you have switched on here: order blocks, fair value gaps,
 buy-side and sell-side liquidity, equal highs and lows, the previous day's high and low, equilibrium, OTE and session
 highs and lows. Drag the stop near one and let go, and it lands a small ATR buffer beyond the level, or beyond the far
-edge of an order block or fair value gap, whose inside stays free unless the zone is very thin on screen. There is
+edge of an order block or fair value gap, whose inside stays free unless the zone is very thin on screen. From its
+version 2.70 it reads the higher timeframe zones too, each named with its timeframe. There is
 nothing to set up here: it reads them off the chart. Both panels start in the top left corner, so drag one aside or
 set this one's "Panel corner".
 
@@ -89,6 +97,10 @@ decisions stay yours. Works on any symbol and any timeframe.
 
 ## Changelog
 
+- v1.9: order blocks and fair value gaps from a higher timeframe, drawn on this chart as outlines and tagged
+  with their timeframe, like "H4 OB" or "H4 FVG". Auto takes the next one up of M15, H1, H4 and D1, or you pick
+  one that is higher than your chart's. They use that timeframe's closed bars only. On by default; one switch
+  turns them off. The colour key has a new section that names the timeframe in use.
 - v1.8: two fixes. A press that started elsewhere on the chart, to scroll it or to drag one of your lines, picked up
   the colour key or the dashboard when the mouse passed over it, carried it along, and stopped the chart scrolling
   until you let go. The key and the dashboard now move only when the press starts on them. MetaTrader shows only the
@@ -146,6 +158,6 @@ suite before release.
 
 ---
 
-Current version: **1.80**
+Current version: **1.90**
 
 On the MQL5 Market: [SMC and ICT Structure Liquidity Dashboard](https://www.mql5.com/en/market/product/182687)
