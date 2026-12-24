@@ -40,9 +40,9 @@ On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/194
 
 ### Visual Risk and Position Size Calculator
 
-Drag three lines onto your chart, your entry, your stop loss and your target, and read the exact lot size for the risk you choose. It is a visual position size and risk calculator: the panel shows the money at risk in your account currency, the stop distance in points, and the reward-to-risk, all updating as you drag.
+Drag three lines onto your chart, your entry, your stop loss and your target, and read the exact lot size for the risk you set on the card, in percent or in money. The card shows the money at risk with your commission counted, the margin the trade needs and the reward-to-risk, and the loss and the profit are shaded on the chart.
 
-![Drag three lines, read your size: Entry, Stop and Target on the chart and the lot size on the panel](screenshots/RiskCalculator/banners/rc-hero-dark.png)
+![Drag your stop, the lot size follows: a live chart with the card, the loss and the profit zones](screenshots/RiskCalculator/banners/01-drag-your-stop.gif)
 
 On the MQL5 Market for [MetaTrader 5](https://www.mql5.com/en/market/product/183000) and [MetaTrader 4](https://www.mql5.com/en/market/product/189789). [Full description](products/risk-calculator/PRODUCT_PAGE.md).
 
