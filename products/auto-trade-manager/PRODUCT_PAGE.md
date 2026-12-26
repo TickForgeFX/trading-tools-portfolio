@@ -9,7 +9,7 @@ A free position manager for MetaTrader 5. Attach it to a chart and it looks afte
 ## What it does
 
 - **Auto break-even.** Once a trade is a set number of points in profit, the stop jumps to entry, with an optional buffer so it locks a few points rather than exactly flat. Switch on "Also cover the trade's commission and swap" and the stop also goes far enough past entry to pay the trade's commission and swap.
-- **Trailing stop, two ways.** After a further threshold the stop starts to follow price. Keep it a **fixed distance** behind, or place it just beyond the **extreme of the last few closed candles** so it tracks structure instead of a set gap. Either way it tightens only when it improves by at least your step, so it never spams tiny changes.
+- **Trailing stop, two ways.** Once the trade reaches a profit you set, the stop starts to follow price. Keep it a **fixed distance** behind, or place it just beyond the **extreme of the last few closed candles** so it tracks structure instead of a set gap. Either way it tightens only when it improves by at least your step, so it never spams tiny changes.
 - **Partial take-profit.** At your target it closes part of the position, any percent you set, once per position, and can move the rest to break-even straight after.
 
 Each rule is toggled on or off independently. Run just one, or all three together.
@@ -25,6 +25,15 @@ Traders who trail by hand rarely use a fixed gap. They move the stop under the l
 - **Its own timeframe.** Trail off H1 structure while you watch an M5 chart, or leave it on the chart timeframe.
 - **A clearance you set.** Place the stop a little beyond the extreme rather than exactly on it, read in the same unit as everything else.
 - **The same protections.** It still waits for your profit trigger, still only ever tightens, and still respects your minimum step.
+
+## Trailing from the start, if you want it
+
+Out of the box the trail moves a stop only once its level is past your entry. Switch on "Let the trail move the stop before break-even" and it also moves a stop that is still on the losing side, always tighter, never back. With a fixed distance, also set "Start trailing after this much profit" below that distance, or the trail starts with its stop already past your entry.
+
+- **An example, in Money.** With "Start trailing after this much profit" at 0, a distance of 5 and a step of 0.1, a trade that reaches 0.50 up has its stop moved to where it would lose about 4.50, before commission and swap, unless its own stop is already closer. As the profit grows, the stop follows.
+- **For one smooth trail, turn "Move the stop to break-even" off.** Left on, the stop still jumps to break-even at its own trigger. If you use the partial, turn "After the partial, move the rest to break-even" off too.
+- **A trade with no stop gets its first one when the trail starts,** and it can sit on the losing side. A trade that goes straight into a loss gets none from it. In R the trade needs a stop of its own first.
+- **Set the distance and the step in your unit.** The defaults are sized for points, so lower them when you switch to Money, ATR or R.
 
 ## Trigger units, your choice
 
@@ -87,7 +96,7 @@ Built by TickForgeFX.
 
 ---
 
-Current version: **1.80**, on MetaTrader 5 and MetaTrader 4
+Current version: **1.90**, on MetaTrader 5 and MetaTrader 4
 
 On the MQL5 Market:
 
